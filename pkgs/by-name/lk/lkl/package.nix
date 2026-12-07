@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   bc,
   python3,
   bison,
@@ -34,6 +35,15 @@ stdenv.mkDerivation {
     rev = "9c51103caa1481493ebbbaf858f016e7f25ab921";
     hash = "sha256-7S1lA6qfpGLj5lCqdOEEfcChxNw+35SC/NEjFWcwvko=";
   };
+
+  patches = [
+    # cptofs: reset errno before readdir, so the end of a directory is not reported as a read error
+    (fetchpatch2 {
+      name = "cptofs-reset-errno-before-readdir.patch";
+      url = "https://github.com/lkl/linux/commit/00ff347798327fa689703440d49fae6806a4e621.patch?full_index=1";
+      hash = "sha256-BV+fypVXV4bKaHG9S0E+sCOQFefvOk3m8e7LPzbLFGk=";
+    })
+  ];
 
   nativeBuildInputs = [
     bc
